@@ -24,6 +24,30 @@
           "value": "单位根按阶划分后，可据此判定交错证书扇的哪些面含非零有理点。每个这样的极小面上，非零有理点的交错数也必为有理数。"
         }
       },
+      "review": {
+        "boundary_cases": "The origin belongs to every closed face and is excluded from qualifying points. The full certificate set corresponds to the origin face. An empty set would give the ambient space. The zero index and the even midpoint are both included.",
+        "correspondence": {
+          "conclusion": "A face admits a nonzero rational point exactly when its index set misses an order class. The minimal such faces use class complements, and every nonzero rational point there has exactly the complementary certificates and a rational interlace number.",
+          "correspondence": "The simplex fan reverses inclusion between closed faces and their certificate index sets. The second conjunct supplies both classification and witnesses, and the third gives interlace rationality at those witnesses.",
+          "definitions": "The paper gives trim σ-coordinates in (3)–(5), the functionals and their maximum in (12)–(13) and the Interlace Formula, the certificate faces in Proposition 5.5 and (15), and conjugate classes and interlace rationality in §9.2.",
+          "hypotheses": "The ambient space consists of real trim palindromic polynomials of darga at least two. The face indices are nonempty subsets of the reduced certificate set, and qualifying rational witnesses are nonzero.",
+          "reviewer": "site-review-J10SxtSb2CPV94Lsmmw0kvd3lnCPbSrkpOnNjxGqtHk",
+          "scope": "The proposition covers both components of Problem 3 for all dargas at least two. The general criterion and pointwise strictness and rationality are strengths of the fixed later solution. Other numbered problems and ray counts are separate.",
+          "source_statement": "Mandel and Robins ask for all inclusion-minimal FOIC faces containing nonzero rational points and ask whether those faces contain interlace rational polynomials. Both questions appear in §10, Problem 3 on printed and PDF page 56 of arXiv:1908.03208v3."
+        },
+        "dependencies": "The correspondence uses the σ-basis, the Interlace Formula, the simplex fan and the definition of interlace rationality in §9.2. The frozen target imports three Mathlib modules. The proof calls the complete fixed TrureTuring result.",
+        "domains": "Lean uses a natural darga n, real vectors on Fin (n/2), and certificate indices in range (n/2+1). The rational requirements use rational witnesses cast to real. The divisor binder ranges over the positive divisors.",
+        "evidence": {
+          "audit_sha256": "9bb9ee9546d73dce15cf5479e0bc77c45c9888ee793f767aa58031c1109d693c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91308472b8184bdbb6a6793243a500b4b13e4b967ce3d4b8cda0fabbca7b31f5"
+        },
+        "nonvacuity": "For n at least two, zero and one have distinct orders, each class occurs and its complement is nonempty. The first two conjuncts ensure a nonzero rational witness on every complementary face before applying the third.",
+        "preparer": "site-publication-99aef51e50ffa6aacc8a1611cd3037b2eaf62ba0",
+        "reviewer": "site-review-J10SxtSb2CPV94Lsmmw0kvd3lnCPbSrkpOnNjxGqtHk",
+        "source_sha256": "9d323b983125febf6f5096f226c16a92da9723bb41c860eb0ec9b1f4839c77be",
+        "target_digest": "879382ea8a1887cc053873f9babc203a7682b36a0820603672c0f64e2f5131a1"
+      },
       "source": {
         "authors": [
           "Arnaldo Mandel",
@@ -35,7 +59,7 @@
         "revision": "99aef51e50ffa6aacc8a1611cd3037b2eaf62ba0",
         "sha256": "9d323b983125febf6f5096f226c16a92da9723bb41c860eb0ec9b1f4839c77be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "879382ea8a1887cc053873f9babc203a7682b36a0820603672c0f64e2f5131a1"
     }
   }
