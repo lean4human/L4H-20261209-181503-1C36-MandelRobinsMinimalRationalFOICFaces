@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181503-1C36-MandelRobinsMinimalRationalFOICFaces",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $j\\in J_n$, define the interlace functional $I_j$ and the interlace number $L$ by\n$$I_j(x)=-\\sum_{k=1}^{m}\\cos\\!\\left(\\frac{2\\pi jk}{n}\\right)x_k,\\qquad L(x)=\\max_{j\\in J_n}I_j(x).$$\nFor every nonempty $S\\subseteq J_n$, write $F_S=\\{x:\\forall s\\in S,\\ I_s(x)=L(x)\\}$ for the corresponding closed face of the fan of interlace certs. For each positive divisor $d\\mid n$, let\n$$O_d=\\{j\\in J_n:n/\\gcd(n,j)=d\\}.$$\nThus $O_d$ consists of the indices for which $e^{2\\pi i j/n}$ has order $d$. A rational polynomial is interlace rational when $L(x)\\in\\mathbb{Q}$.\n\nEstablish the following for every $n\\ge 2$.\n\n1. For every nonempty $S\\subseteq J_n$, the face $F_S$ contains a nonzero rational point if and only if $S\\cap O_d=\\varnothing$ for some $d\\mid n$.\n2. The faces minimal by inclusion among those containing a nonzero rational point are exactly $F_{J_n\\setminus O_d}$, for $d\\mid n$. In certificate indices, for each nonempty $S\\subseteq J_n$, $F_S$ has a nonzero rational point and no $F_T$ with $S\\subsetneq T\\subseteq J_n$ has one if and only if $S=J_n\\setminus O_d$ for some $d\\mid n$.\n3. For every $d\\mid n$ and every nonzero rational point $x\\in F_{J_n\\setminus O_d}$, one has $I_j(x)<L(x)$ for all $j\\in O_d$ and $L(x)\\in\\mathbb{Q}$. In particular, every minimal face contains a nonzero interlace rational polynomial.",
+          "title": "Minimal faces containing rational points in the fan of interlace certs (Mandel–Robins, Problem 3)",
+          "value": "The order partition of the roots of unity determines which fan faces contain nonzero rational points, and rationality of the interlace number follows on each minimal such face."
+        },
+        "zh": {
+          "statement": "对每个 $j\\in J_n$，定义交错泛函 $I_j$ 和交错数 $L$ 如下。\n$$I_j(x)=-\\sum_{k=1}^{m}\\cos\\!\\left(\\frac{2\\pi jk}{n}\\right)x_k,\\qquad L(x)=\\max_{j\\in J_n}I_j(x).$$\n对每个非空的 $S\\subseteq J_n$，记交错证书扇中相应的闭面为 $F_S=\\{x:\\forall s\\in S,\\ I_s(x)=L(x)\\}$。对每个正因数 $d\\mid n$，令\n$$O_d=\\{j\\in J_n:n/\\gcd(n,j)=d\\}.$$\n即 $O_d$ 由使单位根 $e^{2\\pi i j/n}$ 的阶恰为 $d$ 的指标组成。有理系数多项式若满足 $L(x)\\in\\mathbb{Q}$，就称为交错有理。\n\n证明对每个 $n\\ge 2$，以下三条成立。\n\n1. 对每个非空的 $S\\subseteq J_n$，闭面 $F_S$ 含非零有理点，当且仅当存在 $d\\mid n$ 使得 $S\\cap O_d=\\varnothing$。\n2. 按包含关系，含非零有理点的极小面恰为 $F_{J_n\\setminus O_d}$，其中 $d\\mid n$。用证书指标表述，对每个非空的 $S\\subseteq J_n$，$F_S$ 含非零有理点且所有满足 $S\\subsetneq T\\subseteq J_n$ 的 $F_T$ 都不含非零有理点，当且仅当对某个 $d\\mid n$ 有 $S=J_n\\setminus O_d$。\n3. 对每个 $d\\mid n$ 以及每个非零有理点 $x\\in F_{J_n\\setminus O_d}$，所有 $j\\in O_d$ 都满足 $I_j(x)<L(x)$，并且 $L(x)\\in\\mathbb{Q}$。因而每个极小面都含非零的交错有理多项式。",
+          "title": "交错证书扇中含非零有理点的极小面（Mandel–Robins 问题 3）",
+          "value": "单位根按阶划分后，可据此判定交错证书扇的哪些面含非零有理点。每个这样的极小面上，非零有理点的交错数也必为有理数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arnaldo Mandel",
+          "Sinai Robins"
+        ],
+        "locator": "§10, Problem 3, printed p. 56 (PDF p. 56), both the minimal-face classification and the existence question.",
+        "path": "README.md",
+        "prior_credit": "Mandel and Robins pose both questions in §10 of arXiv:1908.03208v3. Section 9.2 supplies examples and constraints. The fixed TrureTuring theorem proves the classification for every darga n ≥ 2 and rationality of the interlace number at every nonzero rational point of the minimal faces.",
+        "revision": "99aef51e50ffa6aacc8a1611cd3037b2eaf62ba0",
+        "sha256": "9d323b983125febf6f5096f226c16a92da9723bb41c860eb0ec9b1f4839c77be"
+      },
+      "state": "preparing",
+      "target_digest": "879382ea8a1887cc053873f9babc203a7682b36a0820603672c0f64e2f5131a1"
+    }
+  }
 }
