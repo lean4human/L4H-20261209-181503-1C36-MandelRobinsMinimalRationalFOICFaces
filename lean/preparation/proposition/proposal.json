@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $n\\ge 2$ and write $m=\\lfloor n/2\\rfloor$, $J_n=\\{0,\\ldots,m\\}$. Work in the real trim palindromic space of darga $n$. In the paper’s $\\sigma$-basis, $x=(x_1,\\ldots,x_m)\\in\\mathbb{R}^{m}$ represents $p(t)=\\sum_{k=1}^{m}x_k(t^k+t^{n-k})$, with $t^{m}+t^{n-m}=2t^m$ if $n=2m$. A rational point has all $x_k\\in\\mathbb{Q}$. Only nonzero rational points count when testing whether a face contains a rational point, since every closed fan face contains the origin.",
+      "id": "darga-and-coordinates",
+      "lean_fragment": "def MandelRobinsFOIC.IsRationalPt {m : ℕ} (x : Fin m → ℝ) : Prop := ∀ k, ∃ q : ℚ, x k = q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $j\\in J_n$, define the interlace functional $I_j$ and the interlace number $L$ by\n$$I_j(x)=-\\sum_{k=1}^{m}\\cos\\!\\left(\\frac{2\\pi jk}{n}\\right)x_k,\\qquad L(x)=\\max_{j\\in J_n}I_j(x).$$",
+      "id": "interlace-functional-and-maximum",
+      "lean_fragment": "  ∑ k : Fin (n / 2), -Real.cos (2 * Real.pi * j * ((k : ℕ) + 1) / n) * x k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonempty $S\\subseteq J_n$, write $F_S=\\{x:\\forall s\\in S,\\ I_s(x)=L(x)\\}$ for the corresponding closed face of the fan of interlace certs.",
+      "id": "closed-faces",
+      "lean_fragment": "  {x | ∀ s ∈ S, ∀ j ∈ MandelRobinsFOIC.certIdx n, MandelRobinsFOIC.I n j x ≤ MandelRobinsFOIC.I n s x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive divisor $d\\mid n$, let\n$$O_d=\\{j\\in J_n:n/\\gcd(n,j)=d\\}.$$\nThus $O_d$ consists of the indices for which $e^{2\\pi i j/n}$ has order $d$.",
+      "id": "root-order-classes",
+      "lean_fragment": "  (MandelRobinsFOIC.certIdx n).filter (fun j => n / Nat.gcd n j = d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every nonempty $S\\subseteq J_n$, the face $F_S$ contains a nonzero rational point if and only if $S\\cap O_d=\\varnothing$ for some $d\\mid n$.",
+      "id": "rational-point-criterion",
+      "lean_fragment": "(MandelRobinsFOIC.HasRatPt n S ↔ ∃ d ∈ n.divisors, Disjoint S (MandelRobinsFOIC.orderClass n d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The faces minimal by inclusion among those containing a nonzero rational point are exactly $F_{J_n\\setminus O_d}$, for $d\\mid n$. In certificate indices, for each nonempty $S\\subseteq J_n$, $F_S$ has a nonzero rational point and no $F_T$ with $S\\subsetneq T\\subseteq J_n$ has one if and only if $S=J_n\\setminus O_d$ for some $d\\mid n$.",
+      "id": "minimal-faces",
+      "lean_fragment": "((MandelRobinsFOIC.HasRatPt n S ∧ ∀ T ⊆ MandelRobinsFOIC.certIdx n, S ⊂ T → ¬ MandelRobinsFOIC.HasRatPt n T) ↔\n        ∃ d ∈ n.divisors, S = MandelRobinsFOIC.certIdx n \\ MandelRobinsFOIC.orderClass n d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For every $d\\mid n$ and every nonzero rational point $x\\in F_{J_n\\setminus O_d}$, one has $I_j(x)<L(x)$ for all $j\\in O_d$ and $L(x)\\in\\mathbb{Q}$. In particular, every minimal face contains a nonzero interlace rational polynomial.",
+      "id": "strictness-and-rationality",
+      "lean_fragment": "(∀ d ∈ n.divisors, ∀ x ∈ MandelRobinsFOIC.face n (MandelRobinsFOIC.certIdx n \\ MandelRobinsFOIC.orderClass n d),\n      x ≠ 0 → MandelRobinsFOIC.IsRationalPt x →\n      (∀ j ∈ MandelRobinsFOIC.orderClass n d, MandelRobinsFOIC.I n j x < MandelRobinsFOIC.interlaceNumber n x) ∧\n        ∃ q : ℚ, MandelRobinsFOIC.interlaceNumber n x = q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-99aef51e50ffa6aacc8a1611cd3037b2eaf62ba0",
+  "reading": {
+    "en": {
+      "contribution": "The target gives an order-class criterion for a nonzero rational point, identifies the inclusion-minimal faces by complements of the classes, and proves that the interlace number is rational at every qualifying point on such a face.",
+      "credit": "Arnaldo Mandel and Sinai Robins posed both questions in arXiv:1908.03208v3, §10, Problem 3. Their §9.2 provides examples and restrictions. The complete classification and pointwise result are credited to the fixed TrureTuring declaration.",
+      "motivation": "A closed face of the fan records ties among the interlace functionals. Problem 3 asks which smallest closed faces have nonzero rational points and whether an interlace rational polynomial occurs on each one.",
+      "statement": "For each $j\\in J_n$, define the interlace functional $I_j$ and the interlace number $L$ by\n$$I_j(x)=-\\sum_{k=1}^{m}\\cos\\!\\left(\\frac{2\\pi jk}{n}\\right)x_k,\\qquad L(x)=\\max_{j\\in J_n}I_j(x).$$\nFor every nonempty $S\\subseteq J_n$, write $F_S=\\{x:\\forall s\\in S,\\ I_s(x)=L(x)\\}$ for the corresponding closed face of the fan of interlace certs. For each positive divisor $d\\mid n$, let\n$$O_d=\\{j\\in J_n:n/\\gcd(n,j)=d\\}.$$\nThus $O_d$ consists of the indices for which $e^{2\\pi i j/n}$ has order $d$. A rational polynomial is interlace rational when $L(x)\\in\\mathbb{Q}$.\n\nEstablish the following for every $n\\ge 2$.\n\n1. For every nonempty $S\\subseteq J_n$, the face $F_S$ contains a nonzero rational point if and only if $S\\cap O_d=\\varnothing$ for some $d\\mid n$.\n2. The faces minimal by inclusion among those containing a nonzero rational point are exactly $F_{J_n\\setminus O_d}$, for $d\\mid n$. In certificate indices, for each nonempty $S\\subseteq J_n$, $F_S$ has a nonzero rational point and no $F_T$ with $S\\subsetneq T\\subseteq J_n$ has one if and only if $S=J_n\\setminus O_d$ for some $d\\mid n$.\n3. For every $d\\mid n$ and every nonzero rational point $x\\in F_{J_n\\setminus O_d}$, one has $I_j(x)<L(x)$ for all $j\\in O_d$ and $L(x)\\in\\mathbb{Q}$. In particular, every minimal face contains a nonzero interlace rational polynomial.",
+      "title": "Minimal faces containing rational points in the fan of interlace certs (Mandel–Robins, Problem 3)"
+    },
+    "zh": {
+      "contribution": "目标按单位根的阶类给出闭面含非零有理点的充要条件，以阶类的补集分类极小面，并断言这些极小面上每个非零有理点的交错数都是有理数。",
+      "credit": "Arnaldo Mandel 和 Sinai Robins 在 arXiv:1908.03208v3 第 10 节问题 3 提出分类与存在性两问，第 9.2 节给出例子及限制。完整分类和逐点结论归于另列固定声明的 TrureTuring 形式化。",
+      "motivation": "交错证书扇的闭面记录哪些交错泛函同时达到最大值。论文问题 3 询问哪些极小闭面含非零有理点，以及每个这样的闭面是否含交错有理多项式。",
+      "statement": "对每个 $j\\in J_n$，定义交错泛函 $I_j$ 和交错数 $L$ 如下。\n$$I_j(x)=-\\sum_{k=1}^{m}\\cos\\!\\left(\\frac{2\\pi jk}{n}\\right)x_k,\\qquad L(x)=\\max_{j\\in J_n}I_j(x).$$\n对每个非空的 $S\\subseteq J_n$，记交错证书扇中相应的闭面为 $F_S=\\{x:\\forall s\\in S,\\ I_s(x)=L(x)\\}$。对每个正因数 $d\\mid n$，令\n$$O_d=\\{j\\in J_n:n/\\gcd(n,j)=d\\}.$$\n即 $O_d$ 由使单位根 $e^{2\\pi i j/n}$ 的阶恰为 $d$ 的指标组成。有理系数多项式若满足 $L(x)\\in\\mathbb{Q}$，就称为交错有理。\n\n证明对每个 $n\\ge 2$，以下三条成立。\n\n1. 对每个非空的 $S\\subseteq J_n$，闭面 $F_S$ 含非零有理点，当且仅当存在 $d\\mid n$ 使得 $S\\cap O_d=\\varnothing$。\n2. 按包含关系，含非零有理点的极小面恰为 $F_{J_n\\setminus O_d}$，其中 $d\\mid n$。用证书指标表述，对每个非空的 $S\\subseteq J_n$，$F_S$ 含非零有理点且所有满足 $S\\subsetneq T\\subseteq J_n$ 的 $F_T$ 都不含非零有理点，当且仅当对某个 $d\\mid n$ 有 $S=J_n\\setminus O_d$。\n3. 对每个 $d\\mid n$ 以及每个非零有理点 $x\\in F_{J_n\\setminus O_d}$，所有 $j\\in O_d$ 都满足 $I_j(x)<L(x)$，并且 $L(x)\\in\\mathbb{Q}$。因而每个极小面都含非零的交错有理多项式。",
+      "title": "交错证书扇中含非零有理点的极小面（Mandel–Robins 问题 3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181503-1C36-MandelRobinsMinimalRationalFOICFaces",
+  "review_scope": {
+    "boundary_cases": "The origin belongs to every closed face and is excluded from qualifying points. The full certificate set corresponds to the origin face. An empty set would give the ambient space. The zero index and the even midpoint are both included.",
+    "correspondence": {
+      "conclusion": "A face admits a nonzero rational point exactly when its index set misses an order class. The minimal such faces use class complements, and every nonzero rational point there has exactly the complementary certificates and a rational interlace number.",
+      "correspondence": "The simplex fan reverses inclusion between closed faces and their certificate index sets. The second conjunct supplies both classification and witnesses, and the third gives interlace rationality at those witnesses.",
+      "definitions": "The paper gives trim σ-coordinates in (3)–(5), the functionals and their maximum in (12)–(13) and the Interlace Formula, the certificate faces in Proposition 5.5 and (15), and conjugate classes and interlace rationality in §9.2.",
+      "hypotheses": "The ambient space consists of real trim palindromic polynomials of darga at least two. The face indices are nonempty subsets of the reduced certificate set, and qualifying rational witnesses are nonzero.",
+      "reviewer": "site-review-J10SxtSb2CPV94Lsmmw0kvd3lnCPbSrkpOnNjxGqtHk",
+      "scope": "The proposition covers both components of Problem 3 for all dargas at least two. The general criterion and pointwise strictness and rationality are strengths of the fixed later solution. Other numbered problems and ray counts are separate.",
+      "source_statement": "Mandel and Robins ask for all inclusion-minimal FOIC faces containing nonzero rational points and ask whether those faces contain interlace rational polynomials. Both questions appear in §10, Problem 3 on printed and PDF page 56 of arXiv:1908.03208v3."
+    },
+    "dependencies": "The correspondence uses the σ-basis, the Interlace Formula, the simplex fan and the definition of interlace rationality in §9.2. The frozen target imports three Mathlib modules. The proof calls the complete fixed TrureTuring result.",
+    "domains": "Lean uses a natural darga n, real vectors on Fin (n/2), and certificate indices in range (n/2+1). The rational requirements use rational witnesses cast to real. The divisor binder ranges over the positive divisors.",
+    "nonvacuity": "For n at least two, zero and one have distinct orders, each class occurs and its complement is nonempty. The first two conjuncts ensure a nonzero rational witness on every complementary face before applying the third.",
+    "preparer": "site-publication-99aef51e50ffa6aacc8a1611cd3037b2eaf62ba0",
+    "reviewer": "site-review-J10SxtSb2CPV94Lsmmw0kvd3lnCPbSrkpOnNjxGqtHk",
+    "source_sha256": "9d323b983125febf6f5096f226c16a92da9723bb41c860eb0ec9b1f4839c77be",
+    "target_digest": "879382ea8a1887cc053873f9babc203a7682b36a0820603672c0f64e2f5131a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arnaldo Mandel",
+      "Sinai Robins"
+    ],
+    "locator": "§10, Problem 3, printed p. 56 (PDF p. 56), both the minimal-face classification and the existence question.",
+    "path": "README.md",
+    "prior_credit": "Mandel and Robins pose both questions in §10 of arXiv:1908.03208v3. Section 9.2 supplies examples and constraints. The fixed TrureTuring theorem proves the classification for every darga n ≥ 2 and rationality of the interlace number at every nonzero rational point of the minimal faces.",
+    "revision": "99aef51e50ffa6aacc8a1611cd3037b2eaf62ba0",
+    "sha256": "9d323b983125febf6f5096f226c16a92da9723bb41c860eb0ec9b1f4839c77be"
+  },
+  "source_digest": "9d323b983125febf6f5096f226c16a92da9723bb41c860eb0ec9b1f4839c77be",
+  "sources": {
+    "README.md": {
+      "sha256": "9d323b983125febf6f5096f226c16a92da9723bb41c860eb0ec9b1f4839c77be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.NumberTheory.Divisors\nimport Mathlib.Data.Finset.Max\n\nopen Finset\n\n/-- The interlace functional I_j of eq. (12). -/\nnoncomputable def MandelRobinsFOIC.I (n j : ℕ) (x : Fin (n / 2) → ℝ) : ℝ :=\n  ∑ k : Fin (n / 2), -Real.cos (2 * Real.pi * j * ((k : ℕ) + 1) / n) * x k\n\n/-- Cert indices j = 0, …, ⌊n/2⌋. -/\ndef MandelRobinsFOIC.certIdx (n : ℕ) : Finset ℕ := range (n / 2 + 1)\n\n/-- Interlace number (Interlace Formula): max_j I_j. -/\nnoncomputable def MandelRobinsFOIC.interlaceNumber (n : ℕ) (x : Fin (n / 2) → ℝ) : ℝ :=\n  (MandelRobinsFOIC.certIdx n).sup' (by simp [MandelRobinsFOIC.certIdx]) (fun j => MandelRobinsFOIC.I n j x)\n\n/-- Closed face of the FOIC whose cert set contains S (Proposition 5.5, eq. (15)). -/\ndef MandelRobinsFOIC.face (n : ℕ) (S : Finset ℕ) : Set (Fin (n / 2) → ℝ) :=\n  {x | ∀ s ∈ S, ∀ j ∈ MandelRobinsFOIC.certIdx n, MandelRobinsFOIC.I n j x ≤ MandelRobinsFOIC.I n s x}\n\ndef MandelRobinsFOIC.IsRationalPt {m : ℕ} (x : Fin m → ℝ) : Prop := ∀ k, ∃ q : ℚ, x k = q\n\ndef MandelRobinsFOIC.HasRatPt (n : ℕ) (S : Finset ℕ) : Prop :=\n  ∃ x ∈ MandelRobinsFOIC.face n S, x ≠ 0 ∧ MandelRobinsFOIC.IsRationalPt x\n\n/-- Cert indices whose root of unity e^{2πij/n} has multiplicative order d. -/\ndef MandelRobinsFOIC.orderClass (n d : ℕ) : Finset ℕ :=\n  (MandelRobinsFOIC.certIdx n).filter (fun j => n / Nat.gcd n j = d)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (∀ S ⊆ MandelRobinsFOIC.certIdx n, S.Nonempty →\n      (MandelRobinsFOIC.HasRatPt n S ↔ ∃ d ∈ n.divisors, Disjoint S (MandelRobinsFOIC.orderClass n d))) ∧\n    (∀ S ⊆ MandelRobinsFOIC.certIdx n, S.Nonempty →\n      ((MandelRobinsFOIC.HasRatPt n S ∧ ∀ T ⊆ MandelRobinsFOIC.certIdx n, S ⊂ T → ¬ MandelRobinsFOIC.HasRatPt n T) ↔\n        ∃ d ∈ n.divisors, S = MandelRobinsFOIC.certIdx n \\ MandelRobinsFOIC.orderClass n d)) ∧\n    (∀ d ∈ n.divisors, ∀ x ∈ MandelRobinsFOIC.face n (MandelRobinsFOIC.certIdx n \\ MandelRobinsFOIC.orderClass n d),\n      x ≠ 0 → MandelRobinsFOIC.IsRationalPt x →\n      (∀ j ∈ MandelRobinsFOIC.orderClass n d, MandelRobinsFOIC.I n j x < MandelRobinsFOIC.interlaceNumber n x) ∧\n        ∃ q : ℚ, MandelRobinsFOIC.interlaceNumber n x = q)\n",
+    "state": "preparing",
+    "target_digest": "879382ea8a1887cc053873f9babc203a7682b36a0820603672c0f64e2f5131a1"
+  },
+  "target_id": "proposition"
+}

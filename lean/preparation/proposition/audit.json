@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At even darga the middle ordinary coefficient is twice its σ-coordinate. At odd darga each basis element consists of distinct monomials.",
+      "clause": "darga-and-coordinates",
+      "conclusion": "Existential rational coordinate witnesses in Lean are equivalent to ordinary rational polynomial coefficients, since the basis change preserves rationality in both directions.",
+      "definitions": "The real trim σ-basis consists of t^k+t^(n−k) for indices 1 through floor(n/2). Lean uses indices offset by one.",
+      "dependencies": "Section 3, equations (3)–(5), supplies the basis and its normalization. The frozen HasRatPt uses the coordinate predicate and excludes the zero vector.",
+      "hypotheses": "The ordinary endpoint coefficients vanish in the darga-n trim space. Rational points are defined by rational σ-coordinates.",
+      "nonvacuity": "The bound on n ensures that the space has at least one σ-coordinate. The common origin is excluded from qualifying witnesses.",
+      "quantifiers": "The outer binder covers each natural n at least two. Every coordinate has its own rational witness.",
+      "scope_and_credit": "Mandel and Robins supply the setting. Nonzero is the meaningful reading of the Problem 3 discussion of rays and §9.2 examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included. For even n, the midpoint index is included once, as prescribed by the conjugate-pair reduction.",
+      "clause": "interlace-functional-and-maximum",
+      "conclusion": "The frozen I agrees with the paper’s functional, and interlaceNumber is the finite real maximum of those values.",
+      "definitions": "Equation (12) gives the negative cosine functional. Equation (13) is negative half of the evaluation of the polynomial at the corresponding root.",
+      "dependencies": "The Interlace Formula and §5.2 equations (12)–(13) identify the finite maximum with the paper’s interlace number.",
+      "hypotheses": "The vector is real and the denominator n is positive. Lean’s k enters the cosine as k+1, restoring the paper’s one-based basis.",
+      "nonvacuity": "The finite maximum is defined for every vector because certIdx always includes zero.",
+      "quantifiers": "The sum runs through every σ-coordinate. The maximum runs through all certificate indices from zero through floor(n/2), inclusive.",
+      "scope_and_credit": "The functions are due to Mandel and Robins. The Lean names I and interlaceNumber express the same objects on real trim vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The origin satisfies all comparisons. The full set represents the origin face and the empty set would represent the ambient space.",
+      "clause": "closed-faces",
+      "conclusion": "For every s in S the weak inequalities say I_s equals the maximum. Additional tied maxima remain admissible on the closed face.",
+      "definitions": "The closed face is the intersection of the weak-inequality certificate cones given by equation (15).",
+      "dependencies": "Proposition 5.5 describes the exact-certificate stratum. Equation (15) supplies its closed half-space version by intersection.",
+      "hypotheses": "The equality with the maximum uses S contained in certIdx, as holds for the quantified sets and for each order-class complement.",
+      "nonvacuity": "The simplex fan in §5.2 supplies nonempty strata with exactly the proper nonempty certificate sets, so they distinguish their closures.",
+      "quantifiers": "For every admissible S and every s in S the frozen set tests each candidate j in the entire certificate set.",
+      "scope_and_credit": "The geometric face and certificate definitions come from the paper. The frozen Lean definition encodes the closed version needed for inclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index has order one. For even n the midpoint has order two. Conjugate j and n−j give the same order.",
+      "clause": "root-order-classes",
+      "conclusion": "The Lean filter partitions certIdx by equality of multiplicative order. Restricting to the reduced indices preserves the classes.",
+      "definitions": "The order of the j-th power of a primitive n-th root is the integer quotient n divided by gcd(n,j).",
+      "dependencies": "Section 9.2, pp. 48–49, describes the conjugate classes using gcd. The fixed Result.lean records class_nonempty and complement_nonempty.",
+      "hypotheses": "For n at least two the gcd is positive and divides n. The finite divisor set contains exactly the positive divisors.",
+      "nonvacuity": "Class one contains zero and each d>1 has representative n/d. Zero and one have distinct orders, so no class exhausts certIdx.",
+      "quantifiers": "The classes are indexed by all positive divisors d of n. Their members range over the reduced natural certificate indices.",
+      "scope_and_credit": "The conjugate class background is in the paper. The notation O_d and its role in the criterion are those of the fixed later solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full certificate set misses no class and its origin face has no qualifying point. Every complement of an order class is admissible.",
+      "clause": "rational-point-criterion",
+      "conclusion": "Both directions are recorded. A closed face admits a qualifying point exactly when its required certificates miss some whole order class.",
+      "definitions": "HasRatPt means that a nonzero vector with all σ-coordinates rational belongs to the closed face. Disjoint means empty intersection.",
+      "dependencies": "The fixed TrureTuring result invokes rational_face_iff for this conjunct. Section 9.2 of the paper supplies only examples and restrictions.",
+      "hypotheses": "The domains are the nonempty finite subsets of certIdx and positive divisors of n. The rational witness must be nonzero.",
+      "nonvacuity": "For each order-class complement, its missed class certifies the right-hand side and the reverse direction gives a nonzero rational witness.",
+      "quantifiers": "For each n at least two and nonempty subset S of J_n, an existential positive divisor d may depend on S.",
+      "scope_and_credit": "This criterion for every closed certificate face is a strengthening from the later solution that supports the paper’s minimal-face classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n at least two every class and complement is nonempty. The origin face has no nonzero point, and the ambient space has qualifying proper faces.",
+      "clause": "minimal-faces",
+      "conclusion": "Both directions are present. The qualifying inclusion-minimal faces are exactly those indexed by complements of individual order classes.",
+      "definitions": "Adding a required maximizing index decreases the closed face. The simplex fan with exact certificate strata makes this correspondence faithful.",
+      "dependencies": "Proposition 5.5 and equation (15) supply the geometric interpretation. The fixed result uses face_inclusion_iff and maximal_iff.",
+      "hypotheses": "The left conjunction first requires a qualifying point in F_S. The subsequent exclusion of strict supersets tests only smaller closed faces.",
+      "nonvacuity": "The equivalence gives HasRatPt for every complementary certificate set, so each listed minimal face genuinely contains a nonzero rational point.",
+      "quantifiers": "For every admissible S, the maximality test ranges over every strict superset T inside J_n. The classifying index is some positive divisor d.",
+      "scope_and_credit": "This answers the first question of Problem 3, p. 56. The explicit order-class classification is credited to TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is excluded because strictness fails there. The case d=1 also holds, when index zero itself is omitted from the maximizing set.",
+      "clause": "strictness-and-rationality",
+      "conclusion": "The strict inequalities make the prescribed complement the exact certificate set. The rational witness for the maximum then makes the polynomial interlace rational.",
+      "definitions": "Interlace rationality in §9.2 combines rational polynomial coefficients with a rational interlace number. Membership of the complementary face already fixes all retained indices as maxima.",
+      "dependencies": "Section 9.2 before Proposition 9.3 supplies the definition, and the third conjunct of the fixed theorem supplies both strictness and rationality.",
+      "hypotheses": "The vector belongs to the closed complementary face, is nonzero and has rational σ-coordinates. Rationality of the other functional values is not assumed.",
+      "nonvacuity": "The classification supplies a nonzero rational vector on each listed minimal face. The universal pointwise assertion therefore answers existence there.",
+      "quantifiers": "For every positive divisor and nonzero rational vector of the complementary face, every omitted index is strictly below L and some rational q equals L.",
+      "scope_and_credit": "This answers the second question of Problem 3, p. 56. The stronger assertion at every qualifying point is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91308472b8184bdbb6a6793243a500b4b13e4b967ce3d4b8cda0fabbca7b31f5",
+  "repository": "lean4human/L4H-20261209-181503-1C36-MandelRobinsMinimalRationalFOICFaces",
+  "reviewer_operation": "site-review-J10SxtSb2CPV94Lsmmw0kvd3lnCPbSrkpOnNjxGqtHk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Both interrogative sentences of Problem 3 are covered. The simplex fan makes geometric inclusion correspond to reversed certificate inclusion, so the second conjunct classifies exactly the minimal faces containing a nonzero rational point. Its existence assertion and the third conjunct give an interlace rational polynomial on every listed minimal face. The first conjunct and the strict inequalities are credited strengths of the cited later result. Section 9.2 of the paper gives examples and restrictions rather than the general answer.",
+  "source_digest": "9d323b983125febf6f5096f226c16a92da9723bb41c860eb0ec9b1f4839c77be",
+  "target_id": "proposition"
+}
